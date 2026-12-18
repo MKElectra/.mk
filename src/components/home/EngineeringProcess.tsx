@@ -1,72 +1,101 @@
-"use client";
-
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-
-const STEPS = [
-  { n: "01", title: "Brief & Discovery", desc: "We align on requirements, constraints and success criteria." },
-  { n: "02", title: "Feasibility & Scoping", desc: "Technical review, BOM estimation, timeline and milestone agreement." },
-  { n: "03", title: "Design & Prototyping", desc: "CAD models, schematics, wireframes or firmware architecture — reviewed with you." },
-  { n: "04", title: "Build & Integration", desc: "Development, manufacturing and assembly with iterative testing at every stage." },
-  { n: "05", title: "Validation & Delivery", desc: "QA testing, full documentation and handoff — or ongoing support as needed." },
-];
+import React from "react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import {
+  UploadCloud,
+  FileCheck2,
+  Calculator,
+  ThumbsUp,
+  Printer,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+} from "lucide-react";
 
 export function EngineeringProcess() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const steps = [
+    {
+      number: "01",
+      title: "Upload Your Design",
+      desc: "Upload STL, STEP, STP, OBJ, or 2D technical drawings through our online quotation portal.",
+      icon: <UploadCloud className="w-5 h-5 text-cyan-400" />,
+    },
+    {
+      number: "02",
+      title: "Requirement Review",
+      desc: "Our engineering team reviews wall thicknesses, overhangs, material suitability, and tolerances.",
+      icon: <FileCheck2 className="w-5 h-5 text-brand-400" />,
+    },
+    {
+      number: "03",
+      title: "Custom Quotation",
+      desc: "Receive clear, volume-tiered pricing based on material volume, print duration, and finishing.",
+      icon: <Calculator className="w-5 h-5 text-teal-400" />,
+    },
+    {
+      number: "04",
+      title: "Client Approval",
+      desc: "You review and approve the technical quote and production timeline.",
+      icon: <ThumbsUp className="w-5 h-5 text-emerald-400" />,
+    },
+    {
+      number: "05",
+      title: "Precision Printing",
+      desc: "Additive manufacturing commences using calibrated machines and industrial-grade filaments.",
+      icon: <Printer className="w-5 h-5 text-purple-400" />,
+    },
+    {
+      number: "06",
+      title: "Quality Check",
+      desc: "Critical dimensions, surface integrity, and layer bonding are verified using precision gauges.",
+      icon: <ShieldCheck className="w-5 h-5 text-amber-400" />,
+    },
+    {
+      number: "07",
+      title: "Finishing & Assembly",
+      desc: "Optional support removal, sanding, heat-set brass threaded inserts, or vapor smoothing.",
+      icon: <Sparkles className="w-5 h-5 text-blue-400" />,
+    },
+    {
+      number: "08",
+      title: "Delivery / Pickup",
+      desc: "Securely packaged and dispatched with tracked courier delivery or local facility pickup.",
+      icon: <Truck className="w-5 h-5 text-emerald-400" />,
+    },
+  ];
 
   return (
-    <section ref={ref} className="py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-500">
-            How We Work
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-ink-900 tracking-tight mt-3">
-            A clear process, every time.
-          </h2>
-          <p className="text-ink-500 mt-3">
-            No surprises. No scope creep. Just structured engineering delivery.
-          </p>
-        </motion.div>
+    <section className="py-20 lg:py-28 bg-navy-950 relative overflow-hidden border-b border-steel-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <SectionHeading
+          badge="PRECISION WORKFLOW"
+          kicker="STEP-BY-STEP ORDER EXECUTION"
+          title="From Digital CAD to Finished Component"
+          subtitle="A transparent 8-step production pipeline ensuring dimensional accuracy, material integrity, and on-time dispatch."
+          align="center"
+        />
 
-        <div className="relative">
-          {/* Vertical connector line */}
-          <motion.div
-            initial={{ height: 0 }}
-            animate={inView ? { height: "100%" } : {}}
-            transition={{ duration: 1.2, delay: 0.3 }}
-            className="absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-brand-500 via-brand-300 to-brand-100 origin-top hidden sm:block"
-          />
-
-          <div className="space-y-3">
-            {STEPS.map((step, i) => (
-              <motion.div
-                key={step.n}
-                initial={{ opacity: 0, x: -20 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + i * 0.12 }}
-                className="relative flex items-start gap-6 p-5 rounded-2xl hover:bg-surface-1 transition-colors group"
-              >
-                {/* Circle */}
-                <div className="relative shrink-0 w-12 h-12 rounded-xl bg-white border-2 border-brand-200 group-hover:border-brand-400 group-hover:bg-brand-50 flex items-center justify-center z-10 transition-all">
-                  <span className="text-xs font-mono font-black text-brand-500">{step.n}</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          {steps.map((step, idx) => (
+            <div
+              key={idx}
+              className="p-6 rounded-2xl bg-navy-900 border border-steel-800 hover:border-steel-700 transition-all flex flex-col justify-between group corner-crosshairs"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-steel-800/80 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-navy-950 border border-steel-700 flex items-center justify-center group-hover:border-cyan-400 transition-colors">
+                    {step.icon}
+                  </div>
+                  <span className="text-sm font-mono font-bold text-steel-500 group-hover:text-cyan-400 transition-colors">
+                    {step.number}
+                  </span>
                 </div>
-
-                <div className="pt-2">
-                  <h3 className="text-sm font-bold text-ink-900 mb-1 group-hover:text-brand-600 transition-colors">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-ink-500 leading-relaxed">{step.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-xs text-steel-400 leading-relaxed">{step.desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

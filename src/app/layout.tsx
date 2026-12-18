@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloating } from "@/components/layout/WhatsAppFloating";
 import { ToastProvider } from "@/components/ui/Toast";
-import { Analytics } from "@vercel/analytics/react";
 
 export const metadata: Metadata = {
   title: "MK Electra | Software, Embedded, Mechanical & 3D Printing Solutions",
@@ -72,21 +71,20 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-ink-900 antialiased">
+      <body className="min-h-screen flex flex-col bg-navy-950 text-steel-100 antialiased selection:bg-brand-500 selection:text-white">
         <ToastProvider>
           <Header />
           <main className="flex-grow">{children}</main>
           <Footer />
           <WhatsAppFloating />
         </ToastProvider>
-        <Analytics />
       </body>
     </html>
   );

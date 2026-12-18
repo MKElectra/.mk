@@ -1,130 +1,143 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { Code2, Cpu, Cog, Printer, ArrowRight } from "lucide-react";
-
-const DIVISIONS = [
-  {
-    number: "01",
-    icon: Code2,
-    title: "Software Engineering",
-    description: "Web platforms, mobile apps, enterprise dashboards, APIs and cloud-connected systems built for scale.",
-    href: "/services/software",
-    iconColor: "text-brand-500",
-    iconBg: "bg-brand-50",
-    border: "hover:border-brand-300",
-    tag: "React · Next.js · Node.js · Python",
-  },
-  {
-    number: "02",
-    icon: Cpu,
-    title: "Embedded & IoT",
-    description: "Firmware on ESP32, STM32 & ARM. Industrial Modbus, MQTT, CAN, RS485 telemetry systems.",
-    href: "/services/embedded-iot",
-    iconColor: "text-blue-500",
-    iconBg: "bg-blue-50",
-    border: "hover:border-blue-300",
-    tag: "ESP32 · STM32 · RTOS · CAN Bus",
-  },
-  {
-    number: "03",
-    icon: Cog,
-    title: "Mechanical Engineering",
-    description: "3D CAD modeling, machine structures, jigs, fixtures, enclosures and GD&T production drawings.",
-    href: "/services/mechanical",
-    iconColor: "text-slate-600",
-    iconBg: "bg-slate-50",
-    border: "hover:border-slate-300",
-    tag: "SolidWorks · AutoCAD · FEA",
-  },
-  {
-    number: "04",
-    icon: Printer,
-    title: "3D Printing & Manufacturing",
-    description: "Precision FDM in PLA, PETG, ABS, ASA, TPU and Carbon Fiber. Wholesale B2B and retail B2C orders.",
-    href: "/3d-printing",
-    iconColor: "text-amber-500",
-    iconBg: "bg-amber-50",
-    border: "hover:border-amber-300",
-    tag: "PLA · PETG · ABS · ASA · TPU · CF",
-  },
-];
+import { CORE_DIVISIONS } from "@/data/divisions";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
+import {
+  Code2,
+  Cpu,
+  Cog,
+  Printer,
+  ArrowRight,
+  CheckCircle2,
+  Layers,
+  Sparkles,
+} from "lucide-react";
 
 export function CoreDivisions() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const getDivisionIcon = (id: string) => {
+    switch (id) {
+      case "software":
+        return <Code2 className="w-6 h-6 text-brand-400" />;
+      case "embedded-iot":
+        return <Cpu className="w-6 h-6 text-cyan-400" />;
+      case "mechanical":
+        return <Cog className="w-6 h-6 text-blue-400" />;
+      case "3d-printing":
+        return <Printer className="w-6 h-6 text-teal-400" />;
+      default:
+        return <Layers className="w-6 h-6 text-steel-400" />;
+    }
+  };
 
   return (
-    <section ref={ref} className="py-24 bg-surface-1 border-y border-surface-2">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="flex items-end justify-between flex-wrap gap-6 mb-12"
-        >
-          <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-500">
-              Core Divisions
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-ink-900 tracking-tight mt-2">
-              Four disciplines. One company.
-            </h2>
-            <p className="text-ink-500 mt-2 max-w-lg">
-              Every engineering challenge under one roof — no handoffs, no delays.
-            </p>
-          </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors"
-          >
-            All Services <ArrowRight className="w-4 h-4" />
-          </Link>
-        </motion.div>
+    <section className="py-20 lg:py-28 bg-navy-900 relative overflow-hidden border-b border-steel-800">
+      {/* Blueprint lines */}
+      <div className="absolute inset-0 bg-tech-grid-dense opacity-20 pointer-events-none" />
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {DIVISIONS.map((div, i) => (
-            <motion.div
-              key={div.number}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <SectionHeading
+          badge="OUR CORE CAPABILITIES"
+          kicker="FOUR FOUNDATIONAL DIVISIONS"
+          title="Multidisciplinary Engineering Under One Roof"
+          subtitle="MK Electra combines software engineering, embedded electronics, mechanical design, and advanced 3D manufacturing to transform industrial challenges into production-ready systems."
+          align="center"
+        />
+
+        {/* 4 Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-8 mt-12">
+          {CORE_DIVISIONS.map((division) => (
+            <div
+              key={division.id}
+              className="rounded-2xl bg-navy-950 border border-steel-800 hover:border-brand-500/50 transition-all duration-300 p-8 flex flex-col justify-between group shadow-xl hover:shadow-2xl hover:shadow-brand-500/10 corner-crosshairs"
             >
-              <Link
-                href={div.href}
-                className={`group block bg-white rounded-2xl border border-surface-2 ${div.border} p-6 h-full card-lift transition-all`}
-              >
-                {/* Top */}
-                <div className="flex items-start justify-between mb-5">
-                  <div className={`w-11 h-11 rounded-xl ${div.iconBg} flex items-center justify-center`}>
-                    <div.icon className={`w-5 h-5 ${div.iconColor}`} />
+              <div>
+                {/* Card Top Row */}
+                <div className="flex items-center justify-between pb-4 border-b border-steel-800/80 mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-navy-900 border border-steel-700 flex items-center justify-center group-hover:border-cyan-400 transition-colors">
+                      {getDivisionIcon(division.id)}
+                    </div>
+                    <div>
+                      <span className="text-xs font-mono font-bold text-cyan-400 tracking-wider">
+                        DIVISION {division.number}
+                      </span>
+                      <h3 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                        {division.title}
+                      </h3>
+                    </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-ink-200 group-hover:text-ink-400 transition-colors">
-                    {div.number}
+                  <span className="text-2xl font-extrabold font-mono text-steel-700 group-hover:text-steel-500 transition-colors">
+                    {division.number}
                   </span>
                 </div>
 
-                {/* Content */}
-                <h3 className="text-base font-bold text-ink-900 mb-2 group-hover:text-brand-600 transition-colors">
-                  {div.title}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed mb-4">{div.description}</p>
-
-                {/* Tech tag */}
-                <p className="text-[10px] font-mono text-ink-300 group-hover:text-brand-400 transition-colors">
-                  {div.tag}
+                {/* Tagline */}
+                <p className="text-sm font-semibold text-brand-300 font-mono mb-3">
+                  {division.tagline}
                 </p>
 
-                {/* Arrow */}
-                <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-500 opacity-0 group-hover:opacity-100 transition-all translate-x-0 group-hover:translate-x-1">
-                  Learn more <ArrowRight className="w-3 h-3" />
+                {/* Description */}
+                <p className="text-sm text-steel-300 leading-relaxed mb-6">
+                  {division.description}
+                </p>
+
+                {/* Sub-Services Preview */}
+                <div className="space-y-3 mb-6">
+                  <span className="text-[11px] font-mono uppercase text-steel-400 tracking-wider font-semibold block">
+                    Core Capabilities & Services
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-steel-300">
+                    {division.services.flatMap((s) => s.items).slice(0, 6).map((service, sIdx) => (
+                      <div key={sIdx} className="flex items-center gap-2 truncate">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                        <span className="truncate">{service}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </Link>
-            </motion.div>
+
+                {/* Technologies Wall / Badges */}
+                <div className="pt-4 border-t border-steel-800/80 mb-6">
+                  <span className="text-[11px] font-mono uppercase text-steel-400 tracking-wider font-semibold block mb-2">
+                    Key Technologies & Tools
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {division.technologies.slice(0, 7).map((tech, tIdx) => (
+                      <Badge key={tIdx} variant="steel" size="sm">
+                        {tech}
+                      </Badge>
+                    ))}
+                    {division.technologies.length > 7 && (
+                      <Badge variant="outline" size="sm">
+                        +{division.technologies.length - 7} more
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Card Footer CTA */}
+              <div className="pt-4 border-t border-steel-800 flex items-center justify-between">
+                <Button
+                  href={division.slug}
+                  variant="outline"
+                  size="md"
+                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                  className="w-full sm:w-auto font-semibold border-steel-700 hover:border-cyan-400 group-hover:bg-brand-500 group-hover:text-white group-hover:border-transparent transition-all"
+                >
+                  {division.ctaText}
+                </Button>
+
+                <Link
+                  href="/contact"
+                  className="hidden sm:inline-flex text-xs font-mono text-steel-400 hover:text-cyan-400 transition-colors"
+                >
+                  Request Quote →
+                </Link>
+              </div>
+            </div>
           ))}
         </div>
       </div>
